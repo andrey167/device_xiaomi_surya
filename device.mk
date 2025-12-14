@@ -285,6 +285,7 @@ PRODUCT_PACKAGES += \
     KarnaSettingsProvider \
     KarnaWifiResources \
     SuryaFrameworks \
+    NexusLauncherOverlay \
     SuryaSettingsProvider \
     SuryaWifiResources
 
