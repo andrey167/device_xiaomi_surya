@@ -117,6 +117,7 @@ persist.vendor.camera.logInfoMask=false
 persist.vendor.camera.perflock.enable=0
 persist.vendor.qti.telephony.vt_cam_interface=1
 vendor.camera.remapid=0 1 21 22 25 61 100 101
+persist.sys.camera.force_60fps=1
 
 # Chipset
 ro.soc.manufacturer=QTI
