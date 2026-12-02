@@ -1,22 +1,20 @@
-# MiuiCamera
-git clone https://github.com/NothingHere69/vendor_xiaomi_camera vendor/xiaomi/camera 
-bash vendor/xiaomi/camera/combine.sh 
+git clone --depth 1 --branch non-ksu https://github.com/andrey167/kernel_xiaomi_surya-msm.git kernel/xiaomi/surya
+git clone --depth 1 --branch lineage-23.2 https://github.com/andrey167/proprietary_vendor_xiaomi_surya.git vendor/xiaomi/surya
+git clone --depth 1 --branch 16.2 https://github.com/arshad-jamil33/device_xiaomi_miuicamera-surya.git device/xiaomi/miuicamera-surya
+git clone --depth 1 --branch 16.2 https://github.com/arshad-jamil33/vendor_xiaomi_miuicamera-surya.git vendor/xiaomi/miuicamera-surya
+git clone https://github.com/andrey167/hardware_dolby hardware/dolby 
+git clone --depth 1 --branch lineage-23.2 https://github.com/LineageOS/android_hardware_xiaomi.git hardware/xiaomi
 
-# Dolby
-git clone https://github.com/NothingHere69/hardware_dolby hardware/dolby 
+LunarisRu_URL="https://github.com/andrey167/LunarisRu.git"
+LunarisRu_DIR="$(pwd)/.LunarisRu_tmp"
 
-# Sign Build
-git clone https://github.com/Lunaris-AOSP/vendor_lunaris-priv_keys.git vendor/lunaris-priv/keys
+rm -rf "$LunarisRu_DIR"
+git clone --depth=1 "$LunarisRu_URL" "$LunarisRu_DIR" || {
+    echo "ERROR: Failed to clone LunarisRu!"
+    rm -rf "$LunarisRu_DIR"
+    exit 1
+}
 
-# KernelSU
-if [ -d "kernel/xiaomi/surya/KernelSU-Next" ] && [ ! -d "kernel/xiaomi/surya/KernelSU-Next/kernel" ]; then
-    cd kernel/xiaomi/surya
-    git submodule init
-    git submodule update --recursive
-    rm -rf KernelSU-Next/userspace
-    cd ../../..
-    echo "KernelSU-Next initialized and updated successfully."
-else
-    echo "KernelSU-Next directory already initialized or not present. No action required."
-fi
+cp -af "$LunarisRu_DIR/." "$(pwd)/"
 
+rm -rf "$LunarisRu_DIR"
