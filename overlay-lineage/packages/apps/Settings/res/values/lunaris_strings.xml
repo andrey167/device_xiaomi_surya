@@ -18,8 +18,8 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- Model and Hardware -->
-    <string name="lunaris_device_message">POCO X3/NFC</string>
+    <string name="lunaris_device_message">POCO X3 NFC</string>
     <string name="lunaris_processor_code_message">Snapdragon® 732G</string>
-    <string name="lunaris_battery_type_message">6000/5160 mAh</string>
+    <string name="lunaris_battery_type_message">5160 mAh</string>
     <string name="lunaris_screen_message">2400×1080 | 120HZ</string>
 </resources>
